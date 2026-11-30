@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dm02e7iwq04mw"]
+
+[ext_resource type="Texture2D" uid="uid://co5i0midi227f" path="res://Asset_grafici/tutorial.jpg" id="1_o8465"]
+
+[node name="Node2D" type="Node2D" unique_id=1577122172]
+
+[node name="Tutorial" type="Sprite2D" parent="." unique_id=876594063]
+position = Vector2(960, 540)
+texture = ExtResource("1_o8465")

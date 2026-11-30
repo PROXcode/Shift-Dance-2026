@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://u54gmo0cvo6f"]
+
+[ext_resource type="Texture2D" uid="uid://v1m5q76ufu0m" path="res://Asset_grafici/Fondo_Menu.jpg" id="1_6ty6p"]
+[ext_resource type="Script" uid="uid://bw6h8tpjy38ci" path="res://Script/menu.gd" id="1_cnpv5"]
+[ext_resource type="Texture2D" uid="uid://bl3vheyyhxsly" path="res://Asset_grafici/Menu.png" id="2_8e7vb"]
+[ext_resource type="Texture2D" uid="uid://bq8oav840odvr" path="res://Asset_grafici/pulsante_menu.png" id="3_eg17s"]
+[ext_resource type="AudioStream" uid="uid://bn5voyx1sxcdt" path="res://Sound/Il mio brano 6.ogg" id="4_dxkl7"]
+[ext_resource type="Script" uid="uid://qe6jhcw8004e" path="res://Script/menu_danzante.gd" id="4_fx4ou"]
+[ext_resource type="Texture2D" uid="uid://bsuokg40fr32m" path="res://Asset_grafici/pulsante_menu_2.png" id="5_ax3ac"]
+[ext_resource type="FontFile" uid="uid://d2jqtep0xbjbr" path="res://Font/eEpicSlap.ttf" id="5_llxwt"]
+[ext_resource type="PackedScene" uid="uid://dm02e7iwq04mw" path="res://Livelli/Tutorial.tscn" id="7_buiwq"]
+[ext_resource type="Texture2D" uid="uid://blbcg85btmlqw" path="res://Asset_grafici/prox_games.png" id="9_ckisn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxkl7"]
+size = Vector2(500, 200)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cnpv5"]
+font = ExtResource("5_llxwt")
+font_size = 60
+
+[node name="Node2D" type="Node2D" unique_id=2122365299]
+script = ExtResource("1_cnpv5")
+
+[node name="FondoMenu" type="Sprite2D" parent="." unique_id=935390013]
+position = Vector2(960, 540)
+texture = ExtResource("1_6ty6p")
+
+[node name="Menu_danzante" type="Sprite2D" parent="." unique_id=1246320773]
+position = Vector2(960, 540)
+texture = ExtResource("2_8e7vb")
+script = ExtResource("4_fx4ou")
+
+[node name="Tutorial" type="TouchScreenButton" parent="Menu_danzante" unique_id=1566650681]
+z_index = 1
+position = Vector2(-313, 369)
+scale = Vector2(0.6496816, 0.64968157)
+texture_normal = ExtResource("5_ax3ac")
+shape = SubResource("RectangleShape2D_dxkl7")
+
+[node name="Level2" type="Label" parent="Menu_danzante/Tutorial" unique_id=338784955]
+anchors_preset = -1
+anchor_left = -1.19
+anchor_top = 0.2
+anchor_right = -0.32200003
+anchor_bottom = 0.79700005
+offset_left = 568.7156
+offset_top = 21.455004
+offset_right = 487.28754
+offset_bottom = -1.5279922
+text = "TUTORIAL"
+label_settings = SubResource("LabelSettings_cnpv5")
+horizontal_alignment = 1
+
+[node name="Start" type="TouchScreenButton" parent="Menu_danzante" unique_id=1340566397]
+z_index = 1
+position = Vector2(31, 369)
+scale = Vector2(0.6496816, 0.64968157)
+texture_normal = ExtResource("3_eg17s")
+shape = SubResource("RectangleShape2D_dxkl7")
+
+[node name="Level" type="Label" parent="Menu_danzante/Start" unique_id=1773792922]
+anchors_preset = -1
+anchor_left = 0.07700001
+anchor_top = 0.31
+anchor_right = 0.9250001
+anchor_bottom = 0.74200004
+offset_left = 50.70059
+offset_top = 7.70409
+offset_right = -62.307434
+offset_bottom = 7.656082
+text = "START"
+label_settings = SubResource("LabelSettings_cnpv5")
+horizontal_alignment = 1
+
+[node name="Musica base" type="AudioStreamPlayer2D" parent="." unique_id=647989114]
+position = Vector2(982, 254)
+stream = ExtResource("4_dxkl7")
+autoplay = true
+
+[node name="TutorialPopup" parent="." unique_id=1577122172 instance=ExtResource("7_buiwq")]
+visible = false
+z_index = 1
+position = Vector2(1, 0)
+
+[node name="ProxGames" type="Sprite2D" parent="." unique_id=1812839072]
+z_index = 7
+position = Vector2(154.00002, 922.00006)
+scale = Vector2(0.14094651, 0.1409465)
+texture = ExtResource("9_ckisn")
+
+[connection signal="pressed" from="Menu_danzante/Tutorial" to="." method="_on_tutorial_pressed"]
+[connection signal="released" from="Menu_danzante/Tutorial" to="." method="_on_tutorial_released"]
+[connection signal="pressed" from="Menu_danzante/Start" to="." method="_on_start_pressed"]

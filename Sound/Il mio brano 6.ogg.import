@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bn5voyx1sxcdt"
+path="res://.godot/imported/Il mio brano 6.ogg-4077d14555350d4937d5f3d23a5fcd35.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sound/Il mio brano 6.ogg"
+dest_files=["res://.godot/imported/Il mio brano 6.ogg-4077d14555350d4937d5f3d23a5fcd35.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
